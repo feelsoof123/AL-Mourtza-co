@@ -8,6 +8,8 @@
 
 **Corporate Portfolio Website | Karachi, Pakistan**
 
+[🌐 Visit Live Website](https://feelsoof123.github.io/AL-Mourtza-co/)  · [📦 View GitHub Repository](https://github.com/feelsoof123/AL-Mourtza-co)
+
 [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/feelsoof123/AL-Mourtza-co)
 [![Website](https://img.shields.io/badge/Explore-Company%20Portfolio-0A7EA4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/feelsoof123/AL-Mourtza-co)
 
@@ -45,7 +47,7 @@ This repository contains the company's responsive corporate portfolio website. I
   - Show Piece / Sculpture — 4 projects
 - **Gallery controls** — load-more pagination and an image lightbox with keyboard navigation (`Esc`, `←`, `→`).
 - **Company milestones** — timeline covering 2000–2025.
-- **Client showcase** — presentation of 36+ valued clients.
+- **Client showcase** — presentation of 37+ valued clients.
 - **WhatsApp quotation form** — prepares an inquiry and opens WhatsApp for direct follow-up.
 - **Responsive interface** — layout and styling designed for different screen sizes.
 
@@ -121,11 +123,15 @@ For the best local development experience, you can also open the folder in Visua
 5. Select the `main` branch and the `/ (root)` folder.
 6. Click **Save** and wait for GitHub Pages to publish the site.
 
-GitHub will display the published website URL in the repository's **Settings → Pages** section once deployment is complete.
+The live website is already published here:
+
+**https://feelsoof123.github.io/AL-Mourtza-co/**
+
+GitHub will also display the published URL in the repository's **Settings → Pages** section.
 
 ## Contact & Project Inquiries
 
-For service details, fabrication requirements, or project quotations, visit the company portfolio and use its inquiry section. The website includes a WhatsApp quotation flow for direct communication.
+For service details, fabrication requirements, or project quotations, visit the **[official live website](https://feelsoof123.github.io/AL-Mourtza-co/)** and use its inquiry section. The website includes a WhatsApp quotation flow for direct communication.
 
 **Company:** Al Murtaza Engineering & Co.  
 **Location:** Karachi, Pakistan  
