@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     },
-    { threshold: 0.14 }
+    { threshold: 0.05, rootMargin: "0px 0px -30px 0px" }
   );
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
@@ -62,14 +62,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 6. Portfolio Projects Data (Exact 82 Files from Our Projects Portfolio)
+  // 6. Portfolio Projects Data (Exact 82 Files from Project Folders)
   const projects = [];
   for (let i = 1; i <= 4; i++) {
     projects.push({
       cat: "sculpture",
       label: "Show Piece (Sculpture)",
       title: `Custom Sculpture #${i}`,
-      src: encodeURI(`Our Projects Portfolio/Show Piece (Sculpture)/${i}.jpeg`),
+      src: encodeURI(`Show Piece (Sculpture)/${i}.jpeg`),
     });
   }
   for (let i = 1; i <= 16; i++) {
@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cat: "wall",
       label: "Wall Art",
       title: `Architectural Wall Art #${i}`,
-      src: encodeURI(`Our Projects Portfolio/wall art/${i}.jpeg`),
+      src: encodeURI(`wall art/${i}.jpeg`),
     });
   }
   for (let i = 1; i <= 62; i++) {
@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cat: "stair",
       label: "Stair, Grill & Door",
       title: `Stair, Grill & Door Project #${i}`,
-      src: encodeURI(`Our Projects Portfolio/Stair, Grill & Door/${i}.jpeg`),
+      src: encodeURI(`Stair, Grill & Door/${i}.jpeg`),
     });
   }
 
@@ -151,6 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const list = getFilteredProjects();
     currentLbIndex = index;
     lbImg.src = list[currentLbIndex].src;
+    lbImg.alt = list[currentLbIndex].title;
     lbCaption.textContent = `${list[currentLbIndex].label} — ${list[currentLbIndex].title}`;
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden", "false");
