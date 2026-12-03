@@ -11,7 +11,7 @@
 [🌐 Visit Live Website](https://feelsoof123.github.io/AL-Mourtza-co/)  · [📦 View GitHub Repository](https://github.com/feelsoof123/AL-Mourtza-co)
 
 [![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/feelsoof123/AL-Mourtza-co)
-[![Website](https://img.shields.io/badge/Explore-Company%20Portfolio-0A7EA4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/feelsoof123/AL-Mourtza-co)
+[![Website](https://img.shields.io/badge/Explore-Company%20Portfolio-0A7EA4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://feelsoof123.github.io/AL-Mourtza-co/)
 
 *Showcasing engineering capability, industrial solutions, architectural metalwork, and completed projects.*
 
