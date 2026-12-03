@@ -23,6 +23,13 @@ body {
   background: var(--bg-light);
   line-height: 1.65;
   overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input, textarea, select {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; line-height: 1.2; }
@@ -51,8 +58,9 @@ a { text-decoration: none; color: inherit; }
 }
 .brand { display: flex; align-items: center; gap: 12px; color: #fff; }
 .brand-logo {
-  width: 46px; height: 46px; object-fit: cover;
-  border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+  height: 54px; width: auto; max-width: 170px; object-fit: contain;
+  border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);
+  background: #141414; padding: 4px 8px; flex-shrink: 0;
 }
 .brand-text { display: flex; flex-direction: column; }
 .brand-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.6px; }
@@ -344,6 +352,19 @@ a { text-decoration: none; color: inherit; }
 
 /* Clients */
 .clients-section { background: #fff; }
+.clients-logos-banner {
+  background: #ffffff; border: 1px solid var(--border); border-radius: 20px;
+  padding: 20px; margin: 0 auto 28px; max-width: 960px;
+  box-shadow: var(--shadow);
+}
+.clients-logos-banner img {
+  width: 100%; height: auto; border-radius: 12px; margin-inline: auto;
+}
+.cert-banner-wrap {
+  margin-top: 18px; border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.cert-banner-wrap img { width: 100%; height: auto; }
 .clients-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px;
 }
@@ -395,17 +416,20 @@ a { text-decoration: none; color: inherit; }
 .footer { background: var(--bg-dark); color: #b9c9e9; padding: 26px 0; border-top: 1px solid rgba(255,255,255,0.08); }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .footer-brand { display: flex; align-items: center; gap: 12px; color: #fff; }
-.footer-brand img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; }
+.footer-brand img {
+  height: 44px; width: auto; border-radius: 8px; object-fit: contain;
+  background: #141414; padding: 3px 6px; flex-shrink: 0;
+}
 .footer-brand strong { display: block; font-size: 0.95rem; }
 .footer-brand small { color: #8da2cb; font-size: 0.78rem; }
 .copyright { font-size: 0.84rem; }
 
 .dev-secret-btn {
-  background: transparent; border: 1px solid rgba(255,255,255,0.08);
-  color: rgba(255,255,255,0.22); font-family: monospace; font-size: 0.72rem;
-  padding: 4px 8px; border-radius: 6px; cursor: pointer; transition: 0.25s;
+  background: rgba(0,194,255,0.1); border: 1px solid rgba(0,194,255,0.35);
+  color: #cfe0ff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8rem;
+  font-weight: 600; padding: 7px 14px; border-radius: 8px; cursor: pointer; transition: 0.25s;
 }
-.dev-secret-btn:hover { color: var(--accent); border-color: var(--accent); background: rgba(0,194,255,0.08); }
+.dev-secret-btn:hover { color: #fff; border-color: var(--accent); background: rgba(0,194,255,0.22); }
 
 /* Floating WhatsApp */
 .whatsapp-float {
@@ -476,11 +500,15 @@ a { text-decoration: none; color: inherit; }
   padding: 10px 14px; border-radius: 12px; font-size: 0.9rem;
 }
 .dev-row-btns { display: flex; gap: 6px; }
-.dev-row-btns a {
+.dev-row-btns a, .dev-row-btns button {
   padding: 5px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 600;
-  background: var(--primary); color: #fff;
+  background: var(--primary); color: #fff; border: none; cursor: pointer;
 }
 .dev-row-btns a.wa { background: #1ea853; }
+.dev-row-btns .jc-badge {
+  background: #e11d48; color: #fff; padding: 5px 10px; border-radius: 8px;
+  font-size: 0.74rem; font-weight: 600;
+}
 
 /* Reveal Animation */
 .reveal { opacity: 0; transform: translateY(24px); transition: 0.6s ease; }
@@ -497,6 +525,8 @@ a { text-decoration: none; color: inherit; }
 }
 
 @media (max-width: 720px) {
+  .brand-logo { height: 42px; max-width: 130px; }
+  .brand-sub { display: none; }
   .menu-toggle { display: flex; }
   .nav-links {
     position: absolute; top: 100%; left: 0; right: 0;

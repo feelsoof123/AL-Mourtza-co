@@ -219,6 +219,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target === devModal) closeDev();
   });
 
+  const copyJcBtn = document.getElementById("copyJazzCash");
+  if (copyJcBtn) {
+    copyJcBtn.addEventListener("click", () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText("03000210419");
+      }
+      copyJcBtn.textContent = "Copied!";
+      setTimeout(() => {
+        copyJcBtn.textContent = "Copy";
+      }, 2000);
+    });
+  }
+
   // Keyboard Escape / Lightbox Arrows
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
