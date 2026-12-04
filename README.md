@@ -1,14 +1,6 @@
 <div align="center">
-<img src="assets/github-banner.png" width="100%" alt="Al Murtaza Engineering & Co.">
-</div>
-<div align="center">
 
-<img src="assets/github-banner.png" width="100%" alt="Al Murtaza Engineering & Co.">
-
-</div>
-<div align="center">
-
-<img src="Portfuliow/Logo.jpeg" alt="Al Murtaza Engineering & Co. logo" width="120" />
+<img src="assets/github-banner.png" width="100%" alt="Al Murtaza Engineering & Co. — Engineering Solutions">
 
 # AL MURTAZA ENGINEERING & CO.
 
@@ -16,12 +8,12 @@
 
 **Corporate Portfolio Website | Karachi, Pakistan**
 
-[🌐 Visit Live Website](https://feelsoof123.github.io/AL-Mourtza-co/)  · [📦 View GitHub Repository](https://github.com/feelsoof123/AL-Mourtza-co)
+[🌐 Visit Live Website](https://feelsoof123.github.io/AL-Mourtza-co/) · [📦 View GitHub Repository](https://github.com/feelsoof123/AL-Mourtza-co)
 
-[![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/feelsoof123/AL-Mourtza-co)
-[![Website](https://img.shields.io/badge/Explore-Company%20Portfolio-0A7EA4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://feelsoof123.github.io/AL-Mourtza-co/)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/feelsoof123/AL-Mourtza-co)
+[![Live Website](https://img.shields.io/badge/Live-Company%20Website-0A7EA4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://feelsoof123.github.io/AL-Mourtza-co/)
 
-*Showcasing engineering capability, industrial solutions, architectural metalwork, and completed projects.*
+*Showcasing engineering capabilities, industrial solutions, architectural metalwork, and completed projects.*
 
 </div>
 
@@ -29,9 +21,9 @@
 
 ## About the Company
 
-**Al Murtaza Engineering & Co.** is an engineering and fabrication company based in Karachi, Pakistan. Established in **2000**, the company presents capabilities across iron and steel fabrication, fiberglass (FRP) solutions, industrial installations, CNC laser metalwork, and architectural metal craftsmanship.
+**Al Murtaza Engineering & Co.** is an engineering and fabrication company based in Karachi, Pakistan. Established in **2000**, the company showcases capabilities in iron and steel fabrication, fiberglass-reinforced plastic (FRP) solutions, industrial installations, CNC laser metalwork, and architectural metal craftsmanship.
 
-This repository contains the company's responsive corporate portfolio website. It brings the company's services, project work, milestones, and client showcase together in one place—helping visitors explore its capabilities and submit project inquiries.
+This repository contains the company's responsive corporate portfolio website. It brings the company's services, project work, milestones, and client showcase together in one place, helping visitors explore its capabilities and submit project inquiries.
 
 ## What We Do
 
@@ -44,18 +36,18 @@ This repository contains the company's responsive corporate portfolio website. I
 | **Wall Art & Sculptures** | Decorative metal art and showpieces |
 | **Skilled Manpower Supply** | Manpower support for industrial and engineering requirements |
 
-## Website Highlights
+## Website Features
 
-- **Corporate landing page** — company introduction, hero section, and key capability counters.
+- **Corporate landing page** — company introduction, hero section, and capability counters.
 - **Company profile** — CEO message, mission, vision, and core values.
-- **Interactive service sections** — organized presentation of the company's major service areas.
+- **Service sections** — organized presentation of the company's major service areas.
 - **Project portfolio** — filterable gallery featuring **82 projects**:
-  - Stair, Grill & Door — 62 projects
-  - Wall Art — 16 projects
-  - Show Piece / Sculpture — 4 projects
+  - Stair, Grill & Door: 62 projects
+  - Wall Art: 16 projects
+  - Show Piece / Sculpture: 4 projects
 - **Gallery controls** — load-more pagination and an image lightbox with keyboard navigation (`Esc`, `←`, `→`).
 - **Company milestones** — timeline covering 2000–2025.
-- **Client showcase** — presentation of 37+ valued clients.
+- **Client showcase** — presentation of **36 clients**.
 - **WhatsApp quotation form** — prepares an inquiry and opens WhatsApp for direct follow-up.
 - **Responsive interface** — layout and styling designed for different screen sizes.
 
@@ -80,31 +72,33 @@ The website is built with standard front-end technologies:
 - **CSS3** — layout, responsive styling, and visual effects
 - **JavaScript** — interactive gallery, filters, lightbox, counters, and inquiry form
 
-No front-end framework or package installation is required for the static website files currently in the repository.
+The current website is a static front-end project and does not require a front-end framework or package installation to run.
 
 ## Repository Structure
 
 ```text
 AL-Mourtza-co/
 │
-├── index.html                    # Main corporate website
-├── style.css                     # Styling, responsive layout & animations
-├── script.js                     # Interactions, gallery data & form behavior
+├── assets/
+│   └── github-banner.png          # GitHub README banner
 │
-├── Portfuliow/                   # Logo, portfolio branding & visual assets
-├── Stair, Grill & Door/          # Stair, grill & door project photographs
-├── wall art/                     # Wall art project photographs
-├── Show Piece (Sculpture)/       # Sculpture and showpiece photographs
+├── Portfuliow/                    # Logo and portfolio visual assets
+├── Our Projects Portfolio/        # Additional portfolio material
+├── Stair, Grill & Door/           # Stair, grill, and door project photographs
+├── wall art/                      # Wall art project photographs
+├── Show Piece (Sculpture)/        # Sculpture and showpiece photographs
 │
-├── Our Projects Portfolio/       # Additional portfolio material
-├── .gitignore                    # Git ignore configuration
-├── .nojekyll                     # GitHub Pages Jekyll bypass
-└── README.md                     # Project documentation
+├── index.html                     # Main corporate website
+├── style.css                      # Styling, responsive layout, and animations
+├── script.js                      # Gallery data and interactive behavior
+├── .gitignore                     # Git ignore configuration
+├── .nojekyll                      # GitHub Pages Jekyll bypass
+└── README.md                      # Project documentation
 ```
 
 ## Run the Website Locally
 
-Because this is a static HTML, CSS, and JavaScript website, you can run it without installing dependencies.
+This is a static HTML, CSS, and JavaScript website. You can run it locally without installing project dependencies.
 
 1. Clone the repository:
 
@@ -120,26 +114,24 @@ Because this is a static HTML, CSS, and JavaScript website, you can run it witho
 
 3. Open `index.html` in your browser.
 
-For the best local development experience, you can also open the folder in Visual Studio Code and use a local development server such as the Live Server extension.
+For local development, you can also open the folder in Visual Studio Code and use a development server such as the Live Server extension.
 
-## Deploy with GitHub Pages
+## Deployment with GitHub Pages
 
-1. Push the project to the `main` branch of this repository.
-2. Open the repository on GitHub.
-3. Go to **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select the `main` branch and the `/ (root)` folder.
-6. Click **Save** and wait for GitHub Pages to publish the site.
+The website is published using GitHub Pages.
 
-The live website is already published here:
+**Live website:** [https://feelsoof123.github.io/AL-Mourtza-co/](https://feelsoof123.github.io/AL-Mourtza-co/)
 
-**https://feelsoof123.github.io/AL-Mourtza-co/**
+To review or configure deployment:
 
-GitHub will also display the published URL in the repository's **Settings → Pages** section.
+1. Open this repository on GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, check the selected source and branch.
+4. The published URL is shown in the GitHub Pages settings after deployment.
 
 ## Contact & Project Inquiries
 
-For service details, fabrication requirements, or project quotations, visit the **[official live website](https://feelsoof123.github.io/AL-Mourtza-co/)** and use its inquiry section. The website includes a WhatsApp quotation flow for direct communication.
+For service details, fabrication requirements, or project quotations, visit the [official company website](https://feelsoof123.github.io/AL-Mourtza-co/) and use its inquiry section. The website includes a WhatsApp quotation flow for direct communication.
 
 **Company:** Al Murtaza Engineering & Co.  
 **Location:** Karachi, Pakistan  
@@ -153,6 +145,6 @@ For service details, fabrication requirements, or project quotations, visit the 
 
 *Built on experience. Driven by engineering. Focused on quality.*
 
-[Back to Repository](https://github.com/feelsoof123/AL-Mourtza-co)
+[Visit the Live Website](https://feelsoof123.github.io/AL-Mourtza-co/) · [Back to Repository](https://github.com/feelsoof123/AL-Mourtza-co)
 
 </div>
