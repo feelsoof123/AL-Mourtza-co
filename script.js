@@ -175,23 +175,106 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target === lightbox) closeLightbox();
   });
 
-  // 8. Clients Grid (All 37 Clients from Company Profile)
-  const clients = [
-    "Shell & Caltex", "Meezan Bank", "Honda Showroom", "Telenor Office",
-    "KICT (Karachi Int'l Container Terminal)", "PNSC (Pakistan National Shipping Corp)",
-    "Aisha Steel Mills Limited", "Getz Pharma", "International Industries Ltd.",
-    "Fatima Textile Mills", "Defence Housing Society (DHA)", "Defence Authority Marina Club",
-    "CMH Hospital", "INFAQ Foundation", "Federal Textile", "RAM Pack Packages (Unit 1,2,3)",
-    "Business & Engineering Traders", "Shabbir Tiles & Ceramics (Unit 1,2)",
-    "Paramount Packages (Unit 1 & 2)", "Reliance Paint", "Shakoori Enterprises Ltd.",
-    "Roomi Enterprises", "Afeef Packages (Pvt) Ltd", "Marina Sea Craft",
-    "Farman Builders", "Final Touch", "N.R Enterprises", "Zeenat Textile Mills Pvt. Ltd",
-    "A.I.C.T", "Mega In Shipping Company", "Five Star Builders", "Rajbe Industry",
-    "Mustang Plastic Company", "Surti Company", "BMI Builders", "Antaq Foundation"
+  // Hero showcase photos click -> scroll & open portfolio preview
+  document.querySelectorAll(".hs-main-photo, .hs-mini-photo").forEach((el) => {
+    el.style.cursor = "pointer";
+    el.addEventListener("click", () => {
+      const img = el.querySelector("img");
+      if (!img) return;
+      const idx = projects.findIndex((p) => img.getAttribute("src") === p.src);
+      if (idx >= 0) {
+        activeFilter = "all";
+        filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+        renderGallery();
+        openLightbox(idx);
+      }
+    });
+  });
+
+  // 8. Unified Clients Grid (Real Company Logo + Custom Brand SVG Mark + Name + Sector)
+  const brandSvgs = {
+    shell: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 4C9.5 4 5 9 5 15c0 4.5 3 8.5 7 10l1 3h6l1-3c4-1.5 7-5.5 7-10 0-6-4.5-11-11-11z" fill="#facc15" stroke="#dc2626" stroke-width="2"/><path d="M16 6v19M11 8l3 17M21 8l-3 17" stroke="#dc2626" stroke-width="1.4"/></svg>`,
+    meezan: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="#fff" stroke-width="2"/><path d="M16 7l7 13H9l7-13z" fill="#fff"/></svg>`,
+    honda: `<svg viewBox="0 0 32 32" fill="none"><path d="M6 21c5-7 13-11 20-12-3 4-6 6-10 7 4 0 7-1 9-2-4 5-10 8-19 7z" fill="#fff"/></svg>`,
+    telenor: `<svg viewBox="0 0 32 32" fill="none"><path d="M16 15c-2-5 1-10 5-10 3 0 4 4 1 7-2 2-4 3-6 3zm0 0c5-2 10 1 10 5 0 3-4 4-7 1-2-2-3-4-3-6zm0 0c2 5-1 10-5 10-3 0-4-4-1-7 2-2 4-3 6-3zm0 0c-5 2-10-1-10-5 0-3 4-4 7-1 2 2 3 4 3 6z" fill="#fff"/></svg>`,
+    maritime: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="9" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="3" fill="#fff"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6M7 7l4 4M21 21l4 4M25 7l-4 4M11 21l-4 4" stroke="#fff" stroke-width="1.8"/></svg>`,
+    medical: `<svg viewBox="0 0 32 32" fill="none"><rect x="13" y="6" width="6" height="20" rx="1.5" fill="#fff"/><rect x="6" y="13" width="20" height="6" rx="1.5" fill="#fff"/></svg>`,
+    steel: `<svg viewBox="0 0 32 32" fill="none"><path d="M7 7h18v4h-6v10h6v4H7v-4h6V11H7V7z" fill="#fff"/></svg>`,
+    building: `<svg viewBox="0 0 32 32" fill="none"><path d="M6 26V10l10-5 10 5v16H6z" stroke="#fff" stroke-width="2"/><path d="M12 15h3v3h-3zm5 0h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3z" fill="#fff"/></svg>`
+  };
+
+  const clientsData = [
+    { name: "Shell & Caltex", code: "SC", domain: "shell.com", svg: "shell", role: "Energy & Fuel Retail", sector: "energy", bg: "#dc2626", fg: "#fef08a" },
+    { name: "Meezan Bank", code: "MB", domain: "meezanbank.com", svg: "meezan", role: "Islamic Banking", sector: "energy", bg: "#14532d", fg: "#ffffff" },
+    { name: "Honda Showroom", code: "HD", domain: "honda.com", svg: "honda", role: "Automotive & Retail", sector: "energy", bg: "#b91c1c", fg: "#ffffff" },
+    { name: "Telenor Office", code: "TN", domain: "telenor.com", svg: "telenor", role: "Telecommunications", sector: "energy", bg: "#0284c7", fg: "#ffffff" },
+    { name: "KICT (Karachi Int'l Container Terminal)", code: "KICT", domain: "kictl.com", svg: "maritime", role: "Port & Container Terminal", sector: "maritime", bg: "#0f172a", fg: "#38bdf8" },
+    { name: "PNSC (Pakistan National Shipping Corp)", code: "PNSC", domain: "pnsc.com.pk", svg: "maritime", role: "National Maritime Fleet", sector: "maritime", bg: "#1e3a8a", fg: "#ffffff" },
+    { name: "Aisha Steel Mills Limited", code: "ASM", domain: "aishasteel.com", svg: "steel", role: "Cold Rolled Steel", sector: "industrial", bg: "#334155", fg: "#f8fafc" },
+    { name: "Getz Pharma", code: "GP", domain: "getzpharma.com", svg: "medical", role: "Pharmaceuticals", sector: "industrial", bg: "#0369a1", fg: "#ffffff" },
+    { name: "International Industries Ltd.", code: "IIL", domain: "iil.com.pk", svg: "steel", role: "Steel Pipes & Tubes", sector: "industrial", bg: "#475569", fg: "#ffffff" },
+    { name: "Fatima Textile Mills", code: "FTM", domain: "fatima-group.com", svg: "", role: "Textile Manufacturing", sector: "industrial", bg: "#059669", fg: "#ffffff" },
+    { name: "Defence Housing Authority (DHA)", code: "DHA", domain: "", svg: "building", role: "Urban Development", sector: "realestate", bg: "#166534", fg: "#ffffff" },
+    { name: "Defence Authority Marina Club", code: "DAMC", domain: "", svg: "maritime", role: "Marine Hospitality", sector: "maritime", bg: "#1d4ed8", fg: "#fde047" },
+    { name: "CMH Hospital", code: "CMH", domain: "cmhlahore.edu.pk", svg: "medical", role: "Healthcare & Medical", sector: "realestate", bg: "#0f766e", fg: "#ffffff" },
+    { name: "INFAQ Foundation", code: "IF", domain: "", svg: "medical", role: "Welfare & Healthcare", sector: "realestate", bg: "#1e40af", fg: "#ffffff" },
+    { name: "Federal Textile", code: "FT", domain: "", svg: "", role: "Textile Processing", sector: "industrial", bg: "#4338ca", fg: "#ffffff" },
+    { name: "RAM Pack Packages (Unit 1,2,3)", code: "RP", domain: "", svg: "", role: "Industrial Packaging", sector: "industrial", bg: "#0e7490", fg: "#ffffff" },
+    { name: "Business & Engineering Traders", code: "BET", domain: "", svg: "steel", role: "Engineering Supply", sector: "industrial", bg: "#1e293b", fg: "#38bdf8" },
+    { name: "Shabbir Tiles & Ceramics (Unit 1,2)", code: "STC", domain: "stile.com.pk", svg: "building", role: "Ceramics & Tiles", sector: "industrial", bg: "#9a3412", fg: "#ffffff" },
+    { name: "Paramount Packages (Unit 1 & 2)", code: "PP", domain: "", svg: "", role: "Packaging Industry", sector: "industrial", bg: "#6d28d9", fg: "#ffffff" },
+    { name: "Reliance Paint", code: "RP", domain: "reliancepaints.com", svg: "", role: "Industrial Coatings", sector: "industrial", bg: "#0284c7", fg: "#fef08a" },
+    { name: "Shakoori Enterprises Ltd.", code: "SE", domain: "", svg: "", role: "Commercial Enterprise", sector: "industrial", bg: "#374151", fg: "#ffffff" },
+    { name: "Roomi Enterprises", code: "RE", domain: "roomienterprises.com", svg: "", role: "Industrial Group", sector: "industrial", bg: "#1e3a8a", fg: "#ffffff" },
+    { name: "Afeef Packages (Pvt) Ltd", code: "AP", domain: "afeefpackages.com", svg: "", role: "Flexible Packaging", sector: "industrial", bg: "#ea580c", fg: "#ffffff" },
+    { name: "Marina Sea Craft", code: "MSC", domain: "", svg: "maritime", role: "Marine Vessels & FRP", sector: "maritime", bg: "#0369a1", fg: "#ffffff" },
+    { name: "Farman Builders", code: "FB", domain: "", svg: "building", role: "Construction & Civil", sector: "realestate", bg: "#334155", fg: "#ffffff" },
+    { name: "Final Touch", code: "FT", domain: "", svg: "building", role: "Interior & Fit-Out", sector: "realestate", bg: "#7c3aed", fg: "#ffffff" },
+    { name: "N.R Enterprises", code: "NR", domain: "", svg: "steel", role: "Industrial Contracting", sector: "industrial", bg: "#0f766e", fg: "#ffffff" },
+    { name: "Zeenat Textile Mills Pvt. Ltd", code: "ZTM", domain: "", svg: "", role: "Textile Mills", sector: "industrial", bg: "#be123c", fg: "#ffffff" },
+    { name: "A.I.C.T", code: "AICT", domain: "", svg: "maritime", role: "Container Terminal", sector: "maritime", bg: "#1d4ed8", fg: "#ffffff" },
+    { name: "Mega In Shipping Company", code: "MISC", domain: "", svg: "maritime", role: "Shipping & Logistics", sector: "maritime", bg: "#0f172a", fg: "#38bdf8" },
+    { name: "Five Star Builders", code: "FSB", domain: "", svg: "building", role: "Real Estate & Builders", sector: "realestate", bg: "#b45309", fg: "#ffffff" },
+    { name: "Rajbe Industry", code: "RI", domain: "", svg: "steel", role: "Manufacturing", sector: "industrial", bg: "#475569", fg: "#ffffff" },
+    { name: "Mustang Plastic Company", code: "MPC", domain: "", svg: "", role: "Polymers & Panels", sector: "industrial", bg: "#047857", fg: "#ffffff" },
+    { name: "Surti Company", code: "SC", domain: "", svg: "", role: "Commercial Trading", sector: "industrial", bg: "#1e40af", fg: "#ffffff" },
+    { name: "BMI Builders", code: "BMI", domain: "", svg: "building", role: "Construction & Steel", sector: "realestate", bg: "#334155", fg: "#ffffff" },
+    { name: "Antaq Foundation", code: "AF", domain: "", svg: "medical", role: "Community Trust", sector: "realestate", bg: "#0284c7", fg: "#ffffff" }
   ];
-  document.getElementById("clientsGrid").innerHTML = clients
-    .map((c) => `<div class="client-chip">${c}</div>`)
-    .join("");
+
+  const clientsGrid = document.getElementById("clientsGrid");
+  const clientFilterBtns = document.querySelectorAll(".c-filter-btn");
+
+  const renderClients = (sector = "all") => {
+    const filtered = sector === "all" ? clientsData : clientsData.filter((c) => c.sector === sector);
+    clientsGrid.innerHTML = filtered
+      .map((c) => {
+        const logoUrl = c.domain ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(c.domain)}&sz=128` : "";
+        const fallbackMark = c.svg && brandSvgs[c.svg] ? brandSvgs[c.svg] : `<span class="client-emblem-text">${c.code}</span>`;
+        return `
+      <div class="client-card">
+        <div class="client-logo-box" style="background:${c.bg};color:${c.fg};">
+          ${fallbackMark}
+          ${logoUrl ? `<img src="${logoUrl}" alt="${c.name} Logo" loading="lazy" onload="if(this.naturalWidth>16){this.parentElement.classList.add('has-logo')}else{this.remove()}" onerror="this.remove()" />` : ""}
+        </div>
+        <div class="client-meta">
+          <strong class="client-name">${c.name}</strong>
+          <span class="client-sector">${c.role}</span>
+        </div>
+      </div>`;
+      })
+      .join("");
+  };
+
+  clientFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      clientFilterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderClients(btn.dataset.sector || "all");
+    });
+  });
+
+  renderClients("all");
 
   // 9. WhatsApp Quote Form
   document.getElementById("quoteForm").addEventListener("submit", (e) => {

@@ -1,0 +1,17 @@
+{
+  "name": "Al Murtaza Engineering & Co.",
+  "short_name": "Al Murtaza Eng",
+  "description": "Steel Fabrication, FRP Tanks, CNC Laser Metalwork & Industrial Engineering Solutions in Karachi, Pakistan.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060d1f",
+  "theme_color": "#0b2340",
+  "icons": [
+    {
+      "src": "./Portfuliow/Watermark.png",
+      "sizes": "493x493",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
